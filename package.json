@@ -1,0 +1,33 @@
+{
+  "name": "pi-winshot",
+  "version": "0.1.0",
+  "description": "Screen, window and region capture for the pi coding agent on Windows. Saves a PNG and returns its path, so images reach the model through read.",
+  "keywords": ["pi-package", "screenshot", "screen-capture", "windows", "ocr", "codemode"],
+  "license": "MIT",
+  "type": "module",
+  "author": "pi-clean",
+  "os": ["win32"],
+  "files": [
+    "extensions/",
+    "skills/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "pi": {
+    "extensions": ["./extensions/screenshot/index.ts"],
+    "skills": ["./skills"]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.8.0",
+    "typebox": "latest",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
