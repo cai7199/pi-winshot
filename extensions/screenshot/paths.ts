@@ -6,10 +6,14 @@
  * an environment override, in that order of precedence:
  *
  *   output directory  PI_WINSHOT_DIR        > ~/.cache/pi-winshot
- *   sandbox roots     PI_WINSHOT_WRITE_ROOTS > (none; unrestricted)
+ *   sandbox roots     SUBAGENT_* (automatic) > PI_WINSHOT_WRITE_ROOTS > (none; unrestricted)
  *
- * The sandbox guard is opt-in. It exists for read-only agents that should not
- * write outside their own workspace, and it is off unless explicitly enabled.
+ * The sandbox guard has two sources. The `pi-subagent` package exports its
+ * writable roots as SUBAGENT_TASK_DIR / SUBAGENT_WORKTREE with
+ * SUBAGENT_SHELL=readonly, so a read-only subagent is confined without any
+ * extra configuration; every other harness opts in with PI_WINSHOT_READONLY=1
+ * and PI_WINSHOT_WRITE_ROOTS. With neither present the whole layer is a no-op
+ * and an ordinary session keeps the plain out_dir semantics.
  */
 import { existsSync, realpathSync } from "node:fs";
 import { homedir } from "node:os";
@@ -97,15 +101,22 @@ function resolveDir(dir: string, cwd: string): string {
 /**
  * Roots a confined agent may write to; `null` means unrestricted.
  *
- * Escape hatch for agent harnesses that sandbox their sub-sessions: a read-only
- * agent sets PI_WINSHOT_READONLY=1 and names its writable roots. When the
- * variable is absent this whole layer is a no-op, so an ordinary interactive
- * session keeps the plain out_dir semantics.
+ * Why the tool enforces this itself: the sandbox hook in the `subagent`
+ * extension only matches the `powershell`/`bash` tool names, and this tool
+ * spawns pwsh through `pi.exec` — outside the hook. The Node permission model
+ * does not reach a spawned non-Node child either. So this is the last place
+ * that can refuse the write.
  *
  * Deliberately not a security boundary against a hostile model — anything that
  * can spawn a process can write anywhere. It stops accidents, not attacks.
  */
 function confinedRoots(): string[] | null {
+	if (process.env.SUBAGENT_SHELL === "readonly") {
+		return [process.env.SUBAGENT_TASK_DIR, process.env.SUBAGENT_WORKTREE]
+			.map((value) => String(value ?? "").trim())
+			.filter(Boolean)
+			.map((value) => resolve(expandTilde(value)));
+	}
 	if (process.env.PI_WINSHOT_READONLY !== "1") return null;
 	const listed = (process.env.PI_WINSHOT_WRITE_ROOTS ?? "")
 		.split(process.platform === "win32" ? ";" : ":")
@@ -128,7 +139,7 @@ export function shotDir(raw: string | undefined, cwd: string): string {
 	if (roots === null) return resolveDir(raw?.trim() ? raw : DEFAULT_DIR, cwd);
 	if (roots.length === 0) {
 		throw new ShotDirError(
-			"PI_WINSHOT_READONLY is set but PI_WINSHOT_WRITE_ROOTS is empty; refusing to write anywhere",
+			"confined mode is on but no writable root was provided; refusing to write anywhere",
 			"",
 			true,
 		);

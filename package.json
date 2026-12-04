@@ -1,6 +1,6 @@
 {
   "name": "pi-winshot",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Screen, window and region capture for the pi coding agent on Windows. Saves a PNG and returns its path, so images reach the model through read.",
   "keywords": ["pi-package", "screenshot", "screen-capture", "windows", "ocr", "codemode"],
   "license": "MIT",

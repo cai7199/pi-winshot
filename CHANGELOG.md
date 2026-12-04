@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.0] - 2026-12-04
+
+- A read-only subagent is now confined without configuration. `pi-subagent` launches its read-only children with `SUBAGENT_SHELL=readonly` and exports their writable roots; this tool reads the same two variables and refuses to write outside them. Before this, only the `PI_WINSHOT_READONLY` opt-in existed, so a read-only subagent that happened to capture the screen wrote into the global cache directory — outside its own workspace, where nobody was looking.
+- The confinement error no longer names a variable that may not be set: it says confined mode is on with no writable root.
+
 ## [0.1.1] - 2026-12-04
 
 Documentation only; the code is identical to 0.1.0.

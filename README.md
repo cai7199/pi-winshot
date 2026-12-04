@@ -94,7 +94,9 @@ The default directory is treated as disposable: after each save it is trimmed to
 | --- | --- |
 | `PI_WINSHOT_DIR` | replace the default output directory |
 | `PI_WINSHOT_READONLY=1` | refuse to write outside `PI_WINSHOT_WRITE_ROOTS` (a `;`-separated list) |
-| `PI_WINSHOT_WRITE_ROOTS` | the directories a read-only subagent may write to |
+| `PI_WINSHOT_WRITE_ROOTS` | the directories a read-only agent may write to |
+
+If you use [`pi-subagent`](https://github.com/cai7199/pi-subagent), nothing here needs setting: a subagent launched with `shell: readonly` exports `SUBAGENT_SHELL=readonly` and its writable roots, and this tool confines itself to those automatically — the subagent sandbox hook only sees `powershell`/`bash`, and this tool spawns pwsh itself.
 
 ## What it captures, and what it cannot
 
