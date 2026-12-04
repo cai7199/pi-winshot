@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1] - 2026-12-04
+
+Documentation only; the code is identical to 0.1.0.
+
+- The README told people to `pi install npm:pi-winshot`. The package is not on npm — it installs from git. A reader following the old line got a 404 and no explanation.
+- `SKILL.md` still named `~/.cache/pi-shot` as the default output directory, but `paths.ts` writes to `~/.cache/pi-winshot` since 0.1.0. The one line a model reads before `read`ing the file pointed at a path that never exists.
+
 ## [0.1.0] - 2026-12-04
 
 First release.

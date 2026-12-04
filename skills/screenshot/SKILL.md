@@ -83,7 +83,7 @@ To convert a PNG box, multiply x and w by `capture_rect.width / width`, and y an
 
 ## Where output goes
 
-Default is `~/.cache/pi-shot/shot-<timestamp>.png`; names never collide. To keep evidence, name it yourself:
+Default is `~/.cache/pi-winshot/shot-<timestamp>.png`; names never collide. To keep evidence, name it yourself:
 
 ```js
 await tools.screenshot({ target: "window", window: "Excel", name: "before-edit" });

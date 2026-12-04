@@ -7,13 +7,13 @@ Windows only (`win32`). It drives PowerShell, which is already on the machine.
 ## Install
 
 ```bash
-pi install npm:pi-winshot
+pi install git:github.com/cai7199/pi-winshot
 ```
 
 Or from a clone, as a local package:
 
 ```bash
-git clone <this repo> pi-winshot
+git clone https://github.com/cai7199/pi-winshot pi-winshot
 pi install ./pi-winshot
 ```
 
